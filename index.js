@@ -1,3 +1,29 @@
+const records = []   
+function addRecord (type){
+typeAndWriteTo.question("Crop Name: ", function recordCrop(crop){
+    console.log(`Crop name :  ${crop} type: ${type}`)
+  
+
+   typeAndWriteTo.question( "Amount : " ,function recordAmount(amount) {
+    console.log(`Amount : ${amount} `)
+      
+      typeAndWriteTo.question ("Note : " , function recordNote (note) {
+const record ={
+    type: type,
+    crop: crop,
+    amount : Number(amount),
+    note : note
+}
+
+records.push(record)
+console.log("Saved")
+showMenu()
+      })
+}) 
+}
+)
+
+}
 const readLine = require ("readline");
 
 
@@ -30,15 +56,16 @@ typeAndWriteTo.question("Choose an Option: ",handleChoice)
 
 function handleChoice (choice) {
     if (choice === "1"){
-        console.log("Coming soon")
-         showMenu()
+       
+        
+         addRecord("expense")
     }
     else if (choice === "2") {
-        console.log("Coming soon")
-         showMenu()
+        
+         addRecord("sale")
     }
     else if (choice === "3") {
-        console.log("Coming Soon")
+        console.log(records)
          showMenu()
     }
     else if (choice === "4"){
