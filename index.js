@@ -1,4 +1,11 @@
-const records = []   
+const readLine = require ("readline");
+const fs = require("fs");
+let records = []
+if (fs.existsSync("records.json")){
+    const fileText = fs.readFileSync("records.json", "utf8")
+    records = JSON.parse(fileText)
+}
+
 function addRecord (type){
 typeAndWriteTo.question("Crop Name: ", function recordCrop(crop){
     console.log(`Crop name :  ${crop} type: ${type}`)
@@ -16,6 +23,8 @@ const record ={
 }
 
 records.push(record)
+ const recordText = JSON.stringify(records)
+ fs.writeFileSync("records.json",recordText)
 console.log("Saved")
 showMenu()
       })
@@ -24,7 +33,7 @@ showMenu()
 )
 
 }
-const readLine = require ("readline");
+
 
 
 const typeAndWriteTo = readLine.createInterface({
